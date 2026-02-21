@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة GDOPFM الاحترافية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body onload="initApp()">
+
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-container shadow-lg">
+            <div class="login-sidebar text-center">
+                <div class="eagle-logo-container">
+                    <i class="fas fa-feather-pointed eagle-icon"></i>
+                </div>
+                <h3>GDOPFM</h3>
+                <p>نظام مكافحة الجرائم المالية</p>
+            </div>
+            <div class="login-form-side">
+                <h4 class="mb-4 text-center">دخول النظام الآمن</h4>
+                <div class="mb-3">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="user-in" class="form-control pro-field" placeholder="Username">
+                </div>
+                <div class="mb-4">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="pass-in" class="form-control pro-field" placeholder="••••••••">
+                </div>
+                <button onclick="handleLogin()" class="btn btn-primary w-100 py-2 fw-bold">دخول</button>
+                <p id="login-error" class="text-danger mt-3 d-none text-center">بيانات الدخول غير صحيحة!</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-app" class="app-layout d-none">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="eagle-mini">
+                    <i class="fas fa-feather-pointed"></i>
+                </div>
+                <div>
+                    <div id="current-user-name" class="fw-bold">Mahmoud</div>
+                    <small class="text-success">متصل الآن</small>
+                </div>
+            </div>
+            
+            <nav class="side-menu">
+                <a href="#" class="menu-link active" onclick="showSection('home')"><i class="fas fa-house-user"></i> الرئيسية</a>
+                
+                <div class="menu-category">الإدارة</div>
+                <a href="#" class="menu-link" id="admin-link" onclick="showSection('users')"><i class="fas fa-user-shield"></i> إدارة المستفيدين</a>
+                
+                <div class="menu-category">المعلومات</div>
+                <a href="#" class="menu-link" onclick="showSection('add')"><i class="fas fa-file-signature"></i> إضافة سجل جديد</a>
+                <a href="#" class="menu-link" onclick="showSection('db')"><i class="fas fa-database"></i> قاعدة البيانات (تعديل/حذف)</a>
+                
+                <div class="menu-footer">
+                    <a href="#" class="menu-link text-warning" onclick="switchUser()"><i class="fas fa-user-friends"></i> تبديل المستخدم</a>
+                    <a href="#" class="menu-link text-danger" onclick="logout()"><i class="fas fa-power-off"></i> تسجيل الخروج</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-body">
+            <div id="sec-home" class="section p-4">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4"><div class="stat-card sky"><h6>النصب الإلكتروني</h6><h2 id="st-cyber">0</h2></div></div>
+                    <div class="col-md-4"><div class="stat-card orange"><h6>جرائم النقد</h6><h2 id="st-cash">0</h2></div></div>
+                    <div class="col-md-4"><div class="stat-card blue"><h6>تزوير مستندي</h6><h2 id="st-docs">0</h2></div></div>
+                </div>
+                <div class="search-area shadow-sm">
+                    <h5><i class="fas fa-search me-2"></i> بحث سريع في البيانات المدرجة</h5>
+                    <input type="text" id="home-search" class="form-control mt-3" placeholder="ابحث بالاسم أو رقم القضية..." onkeyup="instantSearch()">
+                    <div id="search-results" class="mt-3"></div>
+                </div>
+            </div>
+
+            <div id="sec-add" class="section p-4 d-none">
+                <div class="card p-4 border-0 shadow-sm">
+                    <h5 class="text-primary mb-4"><i class="fas fa-plus-circle me-2"></i> إدراج سجل جنائي جديد</h5>
+                    <form id="record-form" class="row g-3">
+                        <div class="col-md-4"><label>الاسم الكامل</label><input type="text" id="in-name" class="form-control" required></div>
+                        <div class="col-md-2"><label>تاريخ الميلاد</label><input type="date" id="in-date" class="form-control"></div>
+                        <div class="col-md-3"><label>الرقم القومي</label><input type="text" id="in-id" class="form-control"></div>
+                        <div class="col-md-3"><label>رقم القضية</label><input type="text" id="in-case" class="form-control" required></div>
+                        <div class="col-md-4"><label>المؤهل</label><input type="text" id="in-edu" class="form-control"></div>
+                        <div class="col-md-4"><label>الوظيفة</label><input type="text" id="in-job" class="form-control"></div>
+                        <div class="col-md-4">
+                            <label>الأسلوب الإجرامي</label>
+                            <select id="in-type" class="form-select">
+                                <option value="cyber">نصب إلكتروني</option>
+                                <option value="cash">جرائم نقد</option>
+                                <option value="docs">تزوير مستندي</option>
+                            </select>
+                        </div>
+                        <div class="col-12"><label>العنوان</label><input type="text" id="in-addr" class="form-control"></div>
+                        <div class="col-12"><label>معلومات إضافية</label><textarea id="in-info" class="form-control" rows="2"></textarea></div>
+                        <div class="col-12"><button type="submit" class="btn btn-primary px-5">حفظ السجل</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="sec-users" class="section p-4 d-none">
+                <div class="card p-4 border-0 shadow-sm">
+                    <h5>إدارة مستخدمي النظام (صلاحية المسؤول)</h5>
+                    <div id="admin-only-content">
+                        <div class="input-group mb-3 mt-3">
+                            <input type="text" id="new-user-name" class="form-control" placeholder="اسم مستخدم جديد">
+                            <input type="password" id="new-user-pass" class="form-control" placeholder="كلمة المرور">
+                            <button class="btn btn-success" onclick="createNewUser()">إضافة</button>
+                        </div>
+                        <table class="table table-striped mt-3">
+                            <thead><tr><th>المستخدم</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                            <tbody id="users-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-db" class="section p-4 d-none">
+                <div class="card p-4 border-0 shadow-sm">
+                    <h5>قاعدة البيانات المركزية</h5>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr><th>القضية</th><th>الاسم</th><th>النوع</th><th>إجراءات</th></tr>
+                            </thead>
+                            <tbody id="db-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header"><h5>تعديل بيانات السجل</h5></div>
+                <div class="modal-body" id="edit-form-container"></div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button class="btn btn-primary" onclick="saveEdit()">حفظ التغييرات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="print-sheet" class="d-none">
+        <div class="print-header text-center">
+            <i class="fas fa-feather-pointed print-eagle"></i>
+            <h3>الإدارة العامة لإدارة الأموال العامة</h3>
+            <h5 class="text-secondary">منظومة GDOPFM المعلوماتية</h5>
+            <hr>
+        </div>
+        <div id="print-content" class="mt-4"></div>
+        <div class="print-footer mt-5 text-start">
+            <p>توقيع المسؤول المختص: ............................</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
